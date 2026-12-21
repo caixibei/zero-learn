@@ -1,18 +1,14 @@
-<div align="center">
-
 # Zero Learn
 
 **陪练式教学插件 —— 先看你真机跑出的结果，再决定讲什么**
 
-![version](https://img.shields.io/badge/version-0.3.0-blue)
-![runtime](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
-![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
-![docs](https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87-red)
-![status](https://img.shields.io/badge/status-beta-orange)
+![version 0.3.1](https://img.shields.io/badge/version-0.3.1-blue)
+![Claude Code 插件](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
+![Windows · macOS · Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+![文档 中文](https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87-red)
+![状态 beta](https://img.shields.io/badge/status-beta-orange)
 
 作者：蔡熙贝
-
-</div>
 
 ---
 
@@ -301,8 +297,4 @@ hands-on-learning  productivity
 
 ---
 
-<div align="center">
-
-**教学不是把内容推给人，是在人做错的那一下给出反馈。**
-
-</div>
+> **教学不是把内容推给人，是在人做错的那一下给出反馈。**
