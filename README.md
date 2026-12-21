@@ -2,7 +2,12 @@
 
 **陪练式教学插件 —— 先看你真机跑出的结果，再决定讲什么**
 
-![version 0.3.1](https://img.shields.io/badge/version-0.3.1-blue)
+![GitHub stars](https://img.shields.io/github/stars/caixibei/zero-learn?style=social)
+![GitHub forks](https://img.shields.io/github/forks/caixibei/zero-learn?style=social)
+![GitHub issues](https://img.shields.io/github/issues/caixibei/zero-learn)
+![GitHub last commit](https://img.shields.io/github/last-commit/caixibei/zero-learn)
+
+![version 0.3.2](https://img.shields.io/badge/version-0.3.2-blue)
 ![Claude Code 插件](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
 ![Windows · macOS · Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![文档 中文](https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87-red)
@@ -14,26 +19,26 @@
 
 ## 目录
 
-- [它解决什么问题](#它解决什么问题)
-- [和「教程生成器」的区别](#和教程生成器的区别)
-- [三条铁律](#三条铁律)
-- [四种感知通道](#四种感知通道)
-- [断点学习](#断点学习)
-- [章末沉淀](#章末沉淀)
-- [工作方式](#工作方式)
-- [目录结构](#目录结构)
-- [安装](#安装)
-- [使用](#使用)
-- [配置](#配置)
-- [钩子如何工作](#钩子如何工作)
-- [故障排查](#故障排查)
-- [设计取舍](#设计取舍)
-- [路线图](#路线图)
-- [标签](#标签)
+- [🎯 它解决什么问题](#-它解决什么问题)
+- [⚖ 与教程生成器的区别](#-与教程生成器的区别)
+- [📐 三条铁律](#-三条铁律)
+- [👀 四种感知通道](#-四种感知通道)
+- [🔖 断点学习](#-断点学习)
+- [📚 章末沉淀](#-章末沉淀)
+- [🔄 工作方式](#-工作方式)
+- [📁 目录结构](#-目录结构)
+- [🚀 安装](#-安装)
+- [🧭 使用](#-使用)
+- [⚙ 配置](#-配置)
+- [🪝 钩子如何工作](#-钩子如何工作)
+- [🩺 故障排查](#-故障排查)
+- [🧱 设计取舍](#-设计取舍)
+- [🛣 路线图](#-路线图)
+- [🏷 标签](#-标签)
 
 ---
 
-## 它解决什么问题
+## 🎯 它解决什么问题
 
 用 AI 学一项动手技能，常见的失败长这样：
 
@@ -51,7 +56,7 @@ Zero Learn 把顺序倒过来：
 4. 一句话判断 + 一个问题
 5. 写进你的薄弱点台账，决定下一步
 
-## 和「教程生成器」的区别
+## ⚖ 与教程生成器的区别
 
 | | 教程生成器 | Zero Learn |
 |---|---|---|
@@ -62,7 +67,7 @@ Zero Learn 把顺序倒过来：
 | 「学会了」的判据 | 读完 / 交付 | 间隔两次独立演示 |
 | 你的角色 | 读者 | 操作者 |
 
-## 三条铁律
+## 📐 三条铁律
 
 1. **一次只问一个问题。** 连问三个会把人变成答题机。
 2. **先动手，再听讲。** 讲解必须挂在你刚才那次失败上，否则你记不住。
@@ -70,7 +75,7 @@ Zero Learn 把顺序倒过来：
 
 第 3 条是整套设计的支点。绝大多数教学工具把「我讲过」误当成「你学会」，于是台账永远是满的，人却什么也没留下。
 
-## 四种感知通道
+## 👀 四种感知通道
 
 看得见什么，决定能教什么。
 
@@ -86,7 +91,7 @@ Zero Learn 把顺序倒过来：
 **D 通道的铁律：先问，再看。** 不读你未完成的代码——半成品会被误判成错误。
 布置任务时就说好「写完告诉我」；说了「还没」就等，**不追问第二次**。
 
-## 断点学习
+## 🔖 断点学习
 
 你可以随时关掉会话，明天再回来。恢复靠文件，不靠对话记忆。
 
@@ -114,7 +119,7 @@ index.md → course.meta.yaml → progress.md → student-model.md → 当前阶
 
 配套的还有两套出口：**中途消失再回来**（三选一：做完了 / 卡住了 / 想放一放）和**长期不推进**（四选一：缩短节奏 / 正式暂停 / 换目标 / 收掉）。
 
-## 章末沉淀
+## 📚 章末沉淀
 
 检查点通过后，生成一份参考级教程，供三个月后复习与排查跳读。
 
@@ -130,7 +135,7 @@ index.md → course.meta.yaml → progress.md → student-model.md → 当前阶
 
 事实边界是硬性的：你跑过的标 `已实操`，补的标 `仅备查（未在本机验证）`，不确定的标 `【未核实】`。宁可整章只有两行实操，也不要把常识伪装成记录。
 
-## 工作方式
+## 🔄 工作方式
 
 ```mermaid
 flowchart LR
@@ -154,7 +159,7 @@ flowchart LR
 
 钩子在你跑完课堂命令后，自动把「命令 + 输出末尾」注入当前回合，省掉每次手动贴。
 
-## 目录结构
+## 📁 目录结构
 
 ```
 zero-learn/
@@ -184,7 +189,7 @@ zero-learn/
 └── README.md
 ```
 
-## 安装
+## 🚀 安装
 
 ### 方式一：插件页（推荐）
 
@@ -206,7 +211,7 @@ claude plugin install zero-learn@zero-learn-local
 
 > 如果你的终端提示 `claude: command not found`，用方式一。
 
-## 使用
+## 🧭 使用
 
 ```text
 /zero-learn:learn 我想学 PostgreSQL 性能调优
@@ -228,7 +233,7 @@ bash skills/zero-learn/scripts/activate_course.sh postgresql-from-zero-to-tuning
 
 第二个参数是「课堂命令特征」正则。留空等于钩子静默——这是刻意设计，避免对无关命令插话。
 
-## 配置
+## ⚙ 配置
 
 | 位置 | 键 | 说明 |
 |---|---|---|
@@ -240,7 +245,7 @@ bash skills/zero-learn/scripts/activate_course.sh postgresql-from-zero-to-tuning
 
 课程根目录与旧版 `personalized-learning-terminal` 一致，**已有课程可直接续上**。
 
-## 钩子如何工作
+## 🪝 钩子如何工作
 
 三层收敛，任何一层不过就什么都不做：
 
@@ -256,7 +261,7 @@ bash skills/zero-learn/scripts/activate_course.sh postgresql-from-zero-to-tuning
 
 钩子任何异常都静默退出 0，不允许把会话搞崩。
 
-## 故障排查
+## 🩺 故障排查
 
 | 现象 | 先查 |
 |---|---|
@@ -266,7 +271,7 @@ bash skills/zero-learn/scripts/activate_course.sh postgresql-from-zero-to-tuning
 | 课程续不上 | `progress.md` 的 `Current phase` 与实际文件是否一致 |
 | 看不到学习者的终端 | 改用通道 C 回读，或让他贴最后 10 行 |
 
-## 设计取舍
+## 🧱 设计取舍
 
 这些是有意为之，不是待补的坑：
 
@@ -275,7 +280,7 @@ bash skills/zero-learn/scripts/activate_course.sh postgresql-from-zero-to-tuning
 - **不确定性要如实标注。** 没验证的写「仅备查」，不确定的写「【未核实】」，不把推测写成结论。
 - **钩子宁可沉默。** 判断错一次比不判断更伤信任，所以默认闭嘴。
 
-## 路线图
+## 🛣 路线图
 
 - [x] 断点学习：状态 schema、恢复协议、阶段判据
 - [x] 四通道观察与「先问再看」协议
@@ -285,7 +290,7 @@ bash skills/zero-learn/scripts/activate_course.sh postgresql-from-zero-to-tuning
 - [ ] 章末沉淀的 `.html` 自包含渲染
 - [ ] 多课程并行时的 `active.json` 切换体验
 
-## 标签
+## 🏷 标签
 
 建议在 GitHub 仓库设置中使用以下 topics：
 
