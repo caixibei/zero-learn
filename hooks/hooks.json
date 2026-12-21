@@ -1,0 +1,17 @@
+{
+  "description": "zero-learn 陪练回路：学习者跑完课堂命令后，把命令与输出摘要注入当前回合，让代理据实判断下一步",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|mcp__.*[Tt]erminal.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/coach-inject.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

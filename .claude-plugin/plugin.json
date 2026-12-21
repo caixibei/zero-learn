@@ -1,0 +1,7 @@
+{
+  "name": "zero-learn",
+  "version": "0.1.0",
+  "description": "陪练式教学：先看学习者真机跑出的结果，再决定讲什么。按单元即时备课，不预生成整门课。",
+  "author": { "name": "Alden" },
+  "keywords": ["learning", "tutoring", "coach", "terminal", "sql", "hands-on"]
+}

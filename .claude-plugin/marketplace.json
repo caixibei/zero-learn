@@ -1,0 +1,12 @@
+{
+  "name": "zero-learn-local",
+  "owner": { "name": "caixi" },
+  "description": "Local marketplace for the zero-learn teaching plugin",
+  "plugins": [
+    {
+      "name": "zero-learn",
+      "source": "./",
+      "description": "陪练式教学：观察真机执行结果，按单元即时备课，一次只推进一步"
+    }
+  ]
+}
