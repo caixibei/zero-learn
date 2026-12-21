@@ -13,7 +13,11 @@ fi
 SLUG="$1"
 TOPIC="$2"
 GOAL="$3"
-SKILL_VERSION="0.1.0"
+# 版本号从插件清单读取，避免脚本常量与 plugin.json 漂移；清单缺失时退回内置值
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_MANIFEST="$SCRIPT_DIR/../../../.claude-plugin/plugin.json"
+SKILL_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$PLUGIN_MANIFEST" 2>/dev/null | head -1)"
+SKILL_VERSION="${SKILL_VERSION:-0.3.0}"
 ROOT="${ZERO_LEARN_HOME:-$HOME/thinker/vault/learning}"
 COURSE_DIR="$ROOT/$SLUG"
 MANIFEST="$ROOT/index.md"
