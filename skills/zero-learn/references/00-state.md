@@ -13,13 +13,14 @@
     ├── course-definition.md         # 目标、边界、验收能力
     ├── student-model.md             # 最重要：他是谁、弱在哪、什么还开着
     ├── progress.md                  # 停在哪
-    ├── curriculum.md                # 课程骨架（可逐单元追加，不一次成型）
+    ├── syllabus.md                  # 三级大纲（基础/进阶/高级 → 单元 → 课时），开课时一次成型
     ├── spaced-retrieval-queue.md    # 什么时候该回测什么
     ├── units/unit-N.md              # 单元计划
     ├── lessons/unit-N/lesson-M.md   # 课时讲义（按需生成）
     ├── tutorials/unit-N-<slug>.md   # 章末沉淀（检查点通过后必做），附同名 .html
     ├── drills/unit-N/lesson-M.md    # 练习与预期结果
     ├── results/unit-N/lesson-M.md   # 实际执行记录与批改
+    ├── results/submissions/         # 交卷截图（按时间命名，不进仓库）
     └── assessments/
         ├── unit-N/checkpoint.md
         └── final.md
@@ -39,6 +40,23 @@
 - `coach`：`on` 时钩子才注入；`off` 即静默。
 - `practice`：正则。只有命令命中它才认为「这是课堂操作」，避免把无关命令也当教学材料。
 - `last_step`：给钩子一句话定位，技能进入时以 `progress.md` 为准。
+
+## `syllabus.md`（大纲，开课时一次成型）
+
+```markdown
+# 大纲 — <topic>
+
+> 级别与单元结构开课时定下；课时标题可微调。
+
+| 级别 | 单元 | 课时 | 要能做成什么 | 交付什么 | 怎样算过 |
+|---|---|---|---|---|---|
+| 基础 | U1 | L1 | 连上库并跑通一条查询 | 一条命令 | 看到结果行 |
+```
+
+- 三级齐；每级 2-4 个单元；每单元 3-5 个课时。单元编号跨级别连续（U1…UN），课时编号在单元内从 L1 起。
+- 每课时必须有三列内容；缺一列视为大纲未成型，不得进入 unit-run。
+- 大纲写标题与判据，不写讲稿与步骤；讲义仍按 `04-design.md` 即时生成。
+- 旧课程没有该文件时，进入时提示「补生成大纲」，不得静默跳过。
 
 ## `student-model.md`（最重要）
 
@@ -96,8 +114,9 @@
 **Status:** active
 
 ## 当前位置
+- 级别：进阶（基础检查点已通过）
 - 单元 2 / 共 5（后续单元数量允许未知）
-- 本单元第 3 课
+- 本单元第 3 课（大纲 u2/l3）
 - 刚完成：EXPLAIN 的 rows 练习
 - 下一步：一道「估算 vs 实际」的追问
 

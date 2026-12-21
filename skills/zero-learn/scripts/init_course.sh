@@ -17,7 +17,7 @@ GOAL="$3"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_MANIFEST="$SCRIPT_DIR/../../../.claude-plugin/plugin.json"
 SKILL_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$PLUGIN_MANIFEST" 2>/dev/null | head -1)"
-SKILL_VERSION="${SKILL_VERSION:-0.3.2}"
+SKILL_VERSION="${SKILL_VERSION:-0.4.1}"
 ROOT="${ZERO_LEARN_HOME:-$HOME/thinker/vault/learning}"
 COURSE_DIR="$ROOT/$SLUG"
 MANIFEST="$ROOT/index.md"
@@ -75,6 +75,18 @@ cat > "$COURSE_DIR/course-definition.md" <<EOF
 $GOAL
 EOF
 
+cat > "$COURSE_DIR/syllabus.md" <<EOF
+# 大纲 — $TOPIC
+
+> 开课时一次成型；级别与单元结构不随意增删，课时标题可微调。
+
+| 级别 | 单元 | 课时 | 要能做成什么 | 交付什么 | 怎样算过 |
+|---|---|---|---|---|---|
+| 基础 | U1 | L1 | <可观察的动作> | <一条命令 / 一段代码 / 一句话> | <判据> |
+| 进阶 | U4 | L1 | <可观察的动作> | <一条命令 / 一段代码 / 一句话> | <判据> |
+| 高级 | U7 | L1 | <可观察的动作> | <一条命令 / 一段代码 / 一句话> | <判据> |
+EOF
+
 cat > "$COURSE_DIR/student-model.md" <<'EOF'
 # Student model
 
@@ -116,10 +128,11 @@ cat > "$COURSE_DIR/progress.md" <<EOF
 intake
 
 ## Current position
+- 级别：未开始
 - 单元：未开始
 - 本单元：未开始
 - 刚完成：课程创建
-- 下一步：intake（最多 3 个问题，一次一个）
+- 下一步：intake（最多 3 个问题，一次一个）→ 出三级大纲
 
 ## History（新的在上）
 - $TODAY — 课程创建

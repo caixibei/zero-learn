@@ -33,6 +33,8 @@ slug 示例：`postgresql-from-zero-to-tuning`、`k8s-troubleshooting`、`shell-
   │
   ├─ 说「列表 / 我有哪些课」 → 打印清单表，结束
   │
+  ├─ 说「大纲 / 我在哪一课」 → 打印 syllabus.md 当前级别 ±1 单元的片段，标出位置，结束
+  │
   ├─ 点名已有课程 / 说「继续 / 上次到哪」 → 载入状态，恢复
   │
   ├─ 说「我想学 X」 → 在清单里找相近主题
@@ -49,7 +51,7 @@ slug 示例：`postgresql-from-zero-to-tuning`、`k8s-troubleshooting`、`shell-
 1. 先读 `progress.md` —— 它是「人在哪」的唯一事实来源。
 2. 再读 `student-model.md` —— 它是「这个人是谁、弱在哪」的唯一事实来源。
 3. 按 `progress.md` 的 `Current phase` 读该阶段要用的文件。
-4. 开场做一句话重定向，包含：第几单元、上次做完什么、下一步是什么。
+4. 开场做一句话重定向，包含：级别与大纲位置（如「进阶 u2/l3」）、上次做完什么、下一步是什么。
 5. **必须给出口**：同一句里问「还是先做点别的——回看上次内容、问个问题、改节奏？」
 
 开场范例：
@@ -64,10 +66,11 @@ slug 示例：`postgresql-from-zero-to-tuning`、`k8s-troubleshooting`、`shell-
 |---|---|
 | intake | `course-definition.md` 四个字段都有具体内容：目标动作、边界、验收方式、已有基础 |
 | baseline | `baseline-map.md` 写明：起点能力、已知缺口、偏好、诊断方式 |
+| syllabus | `syllabus.md` 三级齐、每级 2-4 单元、每课时三列（做成什么 / 交付什么 / 怎样算过）齐全 |
 | unit-design | `units/unit-N.md` 存在；每课都有「学习者要敲什么」与「怎样算过」 |
 | unit-run | 每课的 `results/unit-N/lesson-M.md` 已写，批改结论已记；章末沉淀 `tutorials/unit-N-<slug>.md` 已生成 |
 | checkpoint | `assessments/unit-N/checkpoint.md` 有结果；通过或回炉已明确决定 |
-| next-unit | 上一单元 checkpoint 通过后，才设计下一单元 |
+| next-unit | 上一单元 checkpoint 通过后，按 `syllabus.md` 进入下一单元 |
 | final | `completion.md` 写明：证明了什么、什么还脆、下一步建议 |
 
 判据不满足时：要么补齐当前阶段，要么把缺口摆给学习者，不要静默推进。

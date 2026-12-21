@@ -7,7 +7,7 @@
       "name": "zero-learn",
       "displayName": "Zero Learn",
       "source": "./",
-      "description": "陪练式教学：观察真机执行结果，按单元即时备课，一次只推进一步"
+      "description": "陪练式教学：先出三级大纲，再观察真机执行结果，判对错、定位偏差后深讲"
     }
   ]
 }
